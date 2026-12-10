@@ -95,11 +95,60 @@ body.modal-open {
   color: #fca5a5;
 }
 
+.pkg-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 12px 26px;
+  border-bottom: 1px solid var(--card-border);
+  background: rgba(7, 11, 20, 0.45);
+}
+
+.pkg-tab {
+  border: 1px solid var(--card-border);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 9px 10px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.pkg-tab:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.pkg-tab.active {
+  background: var(--grad);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(99, 102, 241, 0.3);
+}
+
 .pkg-body {
   padding: 22px 26px;
   overflow-y: auto;
   display: grid;
   gap: 14px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(139, 92, 246, 0.5) transparent;
+}
+
+.pkg-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.pkg-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.pkg-body::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.45);
+  border-radius: 999px;
 }
 
 .pkg-intro {

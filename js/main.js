@@ -72,6 +72,29 @@
     }
   }
 
+  /* ---------- Active Navigation Link Highlight ---------- */
+  const navAnchors = Array.from(document.querySelectorAll('#navLinks a[href^="#"]'));
+  const observedSections = navAnchors
+    .map((a) => document.querySelector(a.getAttribute('href')))
+    .filter(Boolean);
+
+  if ('IntersectionObserver' in window && observedSections.length > 0) {
+    const navObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = `#${entry.target.id}`;
+            navAnchors.forEach((a) => {
+              a.classList.toggle('active', a.getAttribute('href') === id);
+            });
+          }
+        });
+      },
+      { rootMargin: '-30% 0px -55% 0px', threshold: 0 }
+    );
+    observedSections.forEach((sec) => navObserver.observe(sec));
+  }
+
   /* ---------- Safe DOM Helper (Zero innerHTML) ---------- */
   function createEl(tag, className, text) {
     const el = document.createElement(tag);
@@ -90,8 +113,17 @@
   const footHintEl = document.getElementById('pkgFootHint');
   const waBtn = document.getElementById('pkgWaBtn');
   const closeBtn = document.getElementById('pkgClose');
+  const tabBtns = Array.from(document.querySelectorAll('[data-pkg-tab]'));
 
   let lastTriggerEl = null;
+
+  function syncModalTabs(activeKey) {
+    tabBtns.forEach((tab) => {
+      const isActive = tab.dataset.pkgTab === activeKey;
+      tab.classList.toggle('active', isActive);
+      tab.setAttribute('aria-selected', String(isActive));
+    });
+  }
 
   function renderPackageBody(pkg) {
     const fragment = document.createDocumentFragment();
@@ -157,8 +189,12 @@
     }
 
     const pkg = packages[key];
-    lastTriggerEl = triggerEl || document.activeElement;
+    const wasAlreadyOpen = backdrop.classList.contains('open');
+    if (!wasAlreadyOpen) {
+      lastTriggerEl = triggerEl || document.activeElement;
+    }
 
+    syncModalTabs(key);
     badgeEl.textContent = pkg.badge;
     titleEl.textContent = pkg.title;
     footPriceEl.textContent = pkg.cost;
@@ -168,12 +204,14 @@
     renderPackageBody(pkg);
     bodyEl.scrollTop = 0;
 
-    backdrop.classList.add('open');
-    backdrop.setAttribute('aria-hidden', 'false');
-    document.body.classList.add('modal-open');
+    if (!wasAlreadyOpen) {
+      backdrop.classList.add('open');
+      backdrop.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('modal-open');
 
-    if (closeBtn) {
-      closeBtn.focus();
+      if (closeBtn) {
+        closeBtn.focus();
+      }
     }
   }
 
@@ -212,6 +250,12 @@
   document.querySelectorAll('[data-pkg]').forEach((btn) => {
     btn.addEventListener('click', () => {
       openPackageModal(btn.dataset.pkg, btn);
+    });
+  });
+
+  tabBtns.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      openPackageModal(tab.dataset.pkgTab, null);
     });
   });
 
