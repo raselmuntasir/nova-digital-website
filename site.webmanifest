@@ -1,0 +1,17 @@
+{
+  "name": "Nova Digital — Digital Marketing & Web Agency",
+  "short_name": "Nova Digital",
+  "description": "Facebook Marketing, Video Editing, Graphics Design, Page Setup, Website ও মাসিক প্যাকেজ সার্ভিস — ঢাকা, বাংলাদেশ।",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#070b14",
+  "theme_color": "#070b14",
+  "lang": "bn",
+  "icons": [
+    {
+      "src": "assets/icons/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

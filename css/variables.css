@@ -1,0 +1,31 @@
+/* ==========================================================================
+   Design Tokens — Nova Digital
+   ========================================================================== */
+
+:root {
+  /* Surfaces */
+  --bg: #070b14;
+  --bg2: #0b1120;
+  --card: rgba(255, 255, 255, 0.04);
+  --card-border: rgba(255, 255, 255, 0.09);
+
+  /* Typography */
+  --text: #eef2ff;
+  --muted: #9aa7c2;
+  --font-body: "Hind Siliguri", system-ui, -apple-system, sans-serif;
+  --font-heading: "Sora", "Hind Siliguri", sans-serif;
+
+  /* Brand Palette */
+  --violet: #8b5cf6;
+  --indigo: #6366f1;
+  --cyan: #22d3ee;
+  --pink: #f472b6;
+  --emerald: #34d399;
+  --wa-green: #22c55e;
+  --wa-ink: #04150a;
+  --grad: linear-gradient(92deg, #8b5cf6 0%, #6366f1 45%, #22d3ee 100%);
+
+  /* Layout */
+  --radius: 20px;
+  --max: 1180px;
+}
