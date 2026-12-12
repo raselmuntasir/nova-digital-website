@@ -7,6 +7,7 @@
 (function initConfig(global) {
   const NOVA_CONFIG = Object.freeze({
     brandName: 'Nova Digital',
+    siteUrl: 'https://novadigital.cv',
     whatsappNumber: '8801314147868',
     displayPhone: '+880 1314-147868',
     email: 'ask.novadigital@gmail.com',
