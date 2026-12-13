@@ -573,6 +573,35 @@ section[id] {
   font-size: 15px;
 }
 
+/* ---------- Why Nova Digital (Trust & Entity Facts) ---------- */
+.why-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-top: 44px;
+}
+
+.why-card {
+  background: rgba(255, 255, 255, 0.028);
+  border: 1px solid var(--card-border);
+  border-radius: 18px;
+  padding: 22px 20px;
+}
+
+.why-card strong {
+  display: block;
+  font-family: "Sora", "Hind Siliguri", sans-serif;
+  font-size: 16.5px;
+  color: #fff;
+  margin-bottom: 6px;
+}
+
+.why-card p {
+  font-size: 14.5px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
 /* ---------- Process ---------- */
 .steps {
   display: grid;

@@ -98,7 +98,8 @@
   }
 
   .grid,
-  .steps {
+  .steps,
+  .why-strip {
     grid-template-columns: repeat(2, 1fr);
   }
 
@@ -219,6 +220,7 @@
 
   .grid,
   .steps,
+  .why-strip,
   .foot-grid {
     grid-template-columns: 1fr;
   }
