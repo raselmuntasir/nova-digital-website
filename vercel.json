@@ -4,25 +4,25 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "www.novadigital.cv"
         }
       ],
-      "destination": "https://novadigital.cv/:path*",
+      "destination": "https://novadigital.cv/$1",
       "permanent": true
     },
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "novadigitalbd.vercel.app"
         }
       ],
-      "destination": "https://novadigital.cv/:path*",
+      "destination": "https://novadigital.cv/$1",
       "permanent": true
     }
   ],
