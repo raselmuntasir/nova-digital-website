@@ -13,6 +13,8 @@
   <meta name="theme-color" content="#070b14">
   <link rel="canonical" href="https://novadigital.cv/">
   <link rel="alternate" type="text/plain" title="LLMs Context" href="https://novadigital.cv/llms.txt">
+  <link rel="alternate" type="application/json" title="Nova Digital Structured Profile" href="https://novadigital.cv/agency-profile.json">
+  <link rel="preload" as="image" href="assets/images/hero-showcase.svg" fetchpriority="high">
 
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website">
@@ -46,6 +48,64 @@
         "alternateName": ["Nova Digital BD", "Nova Digital Dhaka", "নোভা ডিজিটাল"],
         "inLanguage": ["bn-BD", "en"],
         "publisher": { "@id": "https://novadigital.cv/#organization" }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://novadigital.cv/#webpage",
+        "url": "https://novadigital.cv/",
+        "name": "Nova Digital (নোভা ডিজিটাল) — Facebook Marketing, Video Editing & Website Agency in Dhaka, Bangladesh",
+        "inLanguage": "bn-BD",
+        "isPartOf": { "@id": "https://novadigital.cv/#website" },
+        "about": { "@id": "https://novadigital.cv/#organization" },
+        "dateModified": "2026-12-13",
+        "speakable": {
+          "@type": "SpeakableSpecification",
+          "cssSelector": [".hero h1", ".hero .lead", ".aeo-summary", "#faq details summary", "#faq details p"]
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://novadigital.cv/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Nova Digital",
+            "item": "https://novadigital.cv/"
+          }
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "@id": "https://novadigital.cv/#howto",
+        "name": "Nova Digital-এর সাথে কাজ শুরু করার ৪টি সহজ ধাপ",
+        "description": "কীভাবে WhatsApp-এ যোগাযোগ করে ফ্রি ডেমো বা মার্কেটিং প্ল্যান দেখে আপনার ব্যবসার ডিজিটাল গ্রোথ শুরু করবেন।",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "WhatsApp-এ কথা বলুন",
+            "text": "আপনার ব্যবসা আর কোন সার্ভিসটা লাগবে — শুধু এটুকু জানালেই হবে।"
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "ফ্রি ডেমো / প্ল্যান দেখুন",
+            "text": "ওয়েবসাইটের ক্ষেত্রে আগে ফ্রি ডেমো, মার্কেটিংয়ের ক্ষেত্রে পরিষ্কার প্ল্যান — দেখে তারপর সিদ্ধান্ত নিন।"
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "আমরা কাজ শুরু করি",
+            "text": "ডিজাইন, এডিটিং, ক্যাম্পেইন বা সেটআপ — নির্ধারিত সময় অনুযায়ী কাজ এগোয়, আপডেট পাবেন নিয়মিত।"
+          },
+          {
+            "@type": "HowToStep",
+            "position": 4,
+            "name": "ডেলিভারি ও সাপোর্ট",
+            "text": "কাজ বুঝিয়ে দিয়ে শেষ নয় — পরবর্তী সাপোর্টের জন্যও WhatsApp-এই পাবেন আমাদের।"
+          }
+        ]
       },
       {
         "@type": "ProfessionalService",
@@ -230,6 +290,7 @@
   <script src="js/main.js" defer></script>
 </head>
 <body>
+  <progress class="scroll-progress" id="scrollProgress" max="100" value="0" aria-hidden="true"></progress>
   <a class="skip-link" href="#top">মূল কনটেন্টে যান</a>
 
   <!-- ================= HEADER ================= -->
@@ -286,7 +347,7 @@
           </div>
         </div>
         <div class="hero-visual">
-          <img src="assets/images/hero-showcase.svg" alt="Nova Digital — Facebook Ads, Reels Video Editing ও Website Growth Dashboard" width="800" height="600">
+          <img src="assets/images/hero-showcase.svg" alt="Nova Digital — Facebook Ads, Reels Video Editing ও Website Growth Dashboard" width="800" height="600" fetchpriority="high" decoding="async">
         </div>
       </div>
     </div>
@@ -418,6 +479,133 @@
             </div>
           </article>
         </div>
+        <!-- AEO / GEO Side-by-Side Comparison Table -->
+        <div class="compare-block reveal" id="compare">
+          <div class="compare-head">
+            <h3>এক নজরে মাসিক প্যাকেজ তুলনা</h3>
+            <p>কোন প্যাকেজে কী কী পাচ্ছেন — এক টেবিলেই স্পষ্টভাবে তুলনা করুন।</p>
+          </div>
+          <div class="compare-wrap">
+            <table class="compare-table">
+              <caption class="sr-only">Nova Digital মাসিক প্যাকেজ তুলনা — বেসিক, প্রিমিয়াম এবং সুপার প্রিমিয়াম</caption>
+              <thead>
+                <tr>
+                  <th scope="col">সুবিধা / সার্ভিস</th>
+                  <th scope="col">বেসিক<span class="th-price">৳৭,৯০০/মাস</span></th>
+                  <th scope="col" class="col-popular">প্রিমিয়াম ★<span class="th-price">৳১৪,৯০০/মাস</span></th>
+                  <th scope="col">সুপার প্রিমিয়াম<span class="th-price">৳২৭,৯০০/মাস</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">ভিডিও এডিট (Reels &lt;১ মি.)</th>
+                  <td>৪টি ভিডিও</td>
+                  <td class="col-popular">৮টি ভিডিও</td>
+                  <td>১২টি ভিডিও</td>
+                </tr>
+                <tr>
+                  <th scope="row">কাস্টম পোস্টার ও ক্যাপশন</th>
+                  <td>৮টি পোস্টার</td>
+                  <td class="col-popular">১৫টি পোস্টার + ক্যাপশন</td>
+                  <td>২০টি পোস্টার + ক্যাপশন</td>
+                </tr>
+                <tr>
+                  <th scope="row">ফেসবুক অ্যাড সার্ভিস</th>
+                  <td>১টি ক্যাম্পেইন সেটআপ</td>
+                  <td class="col-popular">পুরো মাস ম্যানেজমেন্ট</td>
+                  <td>পুরো মাস ম্যানেজমেন্ট</td>
+                </tr>
+                <tr>
+                  <th scope="row">সাপ্তাহিক পারফরম্যান্স রিপোর্ট</th>
+                  <td class="cell-no">—</td>
+                  <td class="col-popular cell-yes">✓ অন্তর্ভুক্ত</td>
+                  <td class="cell-yes">✓ অন্তর্ভুক্ত</td>
+                </tr>
+                <tr>
+                  <th scope="row">ফ্রি অ্যাড বাজেট</th>
+                  <td>$৫ ফ্রি</td>
+                  <td class="col-popular">$১০ ফ্রি</td>
+                  <td>$১৫ ফ্রি</td>
+                </tr>
+                <tr>
+                  <th scope="row">ফ্রি ল্যান্ডিং পেজ (COD)</th>
+                  <td class="cell-no">—</td>
+                  <td class="col-popular cell-no">—</td>
+                  <td class="cell-yes">✓ ফ্রি হোস্টিংসহ*</td>
+                </tr>
+                <tr>
+                  <th scope="row">ফ্রি ফেসবুক পেজ সেটআপ</th>
+                  <td class="cell-no">—</td>
+                  <td class="col-popular cell-no">—</td>
+                  <td class="cell-yes">✓ প্রথম মাসে ফ্রি</td>
+                </tr>
+                <tr>
+                  <th scope="row">প্রায়োরিটি সাপোর্ট</th>
+                  <td class="cell-no">—</td>
+                  <td class="col-popular cell-no">—</td>
+                  <td class="cell-yes">✓ অন্তর্ভুক্ত</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="compare-footnote">*সুপার প্রিমিয়ামের ল্যান্ডিং পেজে কাস্টম ডিজাইন ও হোস্টিং ফ্রি; ডোমেইন আপনার নামে রেজিস্ট্রেশন হবে (বছরে আনুমানিক ৳১,২০০)। অতিরিক্ত অ্যাড বাজেটে নিজের কার্ডে পেমেন্ট করতে পারবেন অথবা আমাদের মাধ্যমে প্রতি ডলার ৳১৪৫।</p>
+        </div>
+
+        <!-- SXO Interactive Monthly Budget Calculator -->
+        <div class="calc-box reveal" aria-labelledby="calcTitle">
+          <div class="calc-controls">
+            <span class="kicker">Smart Estimator</span>
+            <h3 id="calcTitle">মাসিক বাজেট ক্যালকুলেটর</h3>
+            <p>আপনার পছন্দের প্যাকেজ এবং অতিরিক্ত অ্যাড বাজেট বেছে নিয়ে এক সেকেন্ডে আনুমানিক মাসিক খরচ হিসাব করুন।</p>
+
+            <div class="calc-group">
+              <span class="calc-label">১. প্যাকেজ বেছে নিন:</span>
+              <div class="calc-pills" role="group" aria-label="প্যাকেজ নির্বাচন">
+                <button type="button" class="calc-pill" data-calc-pkg="basic" aria-pressed="false">বেসিক (৳৭,৯০০)</button>
+                <button type="button" class="calc-pill active" data-calc-pkg="premium" aria-pressed="true">প্রিমিয়াম (৳১৪,৯০০)</button>
+                <button type="button" class="calc-pill" data-calc-pkg="super" aria-pressed="false">সুপার (৳২৭,৯০০)</button>
+              </div>
+            </div>
+
+            <div class="calc-group">
+              <span class="calc-label">২. অতিরিক্ত অ্যাড বাজেট (ফ্রি অ্যাডের বাইরে, প্রতি ডলার ৳১৪৫):</span>
+              <div class="calc-pills" role="group" aria-label="অতিরিক্ত অ্যাড বাজেট নির্বাচন">
+                <button type="button" class="calc-pill active" data-calc-usd="0" aria-pressed="true">$0 (শুধু ফ্রি অ্যাড)</button>
+                <button type="button" class="calc-pill" data-calc-usd="10" aria-pressed="false">+$10</button>
+                <button type="button" class="calc-pill" data-calc-usd="20" aria-pressed="false">+$20</button>
+                <button type="button" class="calc-pill" data-calc-usd="30" aria-pressed="false">+$30</button>
+                <button type="button" class="calc-pill" data-calc-usd="50" aria-pressed="false">+$50</button>
+                <button type="button" class="calc-pill" data-calc-usd="100" aria-pressed="false">+$100</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-result">
+            <div class="calc-row">
+              <span>নির্বাচিত প্যাকেজ</span>
+              <strong id="calcPkgName">প্রিমিয়াম প্যাকেজ</strong>
+            </div>
+            <div class="calc-row">
+              <span>প্যাকেজ ফি</span>
+              <strong id="calcBaseCost">৳14,900</strong>
+            </div>
+            <div class="calc-row">
+              <span>প্যাকেজের সাথে ফ্রি অ্যাড</span>
+              <strong class="calc-free" id="calcFreeAd">$10 ফ্রি</strong>
+            </div>
+            <div class="calc-row">
+              <span>অতিরিক্ত অ্যাড (<span id="calcExtraUsd">$0</span> × ৳১৪৫)</span>
+              <strong id="calcExtraCost">৳0</strong>
+            </div>
+            <div class="calc-total">
+              <span>মোট আনুমানিক মাসিক খরচ</span>
+              <strong class="grad-text" id="calcTotalCost">৳14,900</strong>
+            </div>
+            <a class="btn btn-wa" id="calcWaBtn" href="https://wa.me/8801314147868" target="_blank" rel="noopener noreferrer">এই প্ল্যানসহ WhatsApp-এ কথা বলুন</a>
+            <small class="calc-note">চাইলে অতিরিক্ত অ্যাড নিজের কার্ড থেকেই সরাসরি পেমেন্ট করতে পারবেন।</small>
+          </div>
+        </div>
+
         <div class="pricing-note reveal">
           <div class="pricing-note-copy">
             <strong>আগে কাজ দেখুন, তারপর সিদ্ধান্ত নিন!</strong>
@@ -460,6 +648,9 @@
             <p>খিলগাঁও, ঢাকা থেকে বাংলাদেশের যেকোনো প্রান্তের অনলাইন শপ ও ছোট ব্যবসার জন্য সরাসরি WhatsApp সাপোর্ট।</p>
           </div>
         </div>
+        <p class="aeo-summary reveal">
+          <strong>সংক্ষেপে Nova Digital (নোভা ডিজিটাল):</strong> ঢাকার খিলগাঁও-ভিত্তিক একটি পূর্ণাঙ্গ ডিজিটাল মার্কেটিং ও ওয়েবসাইট এজেন্সি, যা বাংলাদেশের ছোট ব্যবসা ও অনলাইন শপগুলোর জন্য ৳৭,৯০০ থেকে শুরু সাশ্রয়ী মাসিক প্যাকেজে Facebook Ads, Reels ভিডিও এডিটিং, পোস্টার ডিজাইন এবং ৩–৫ দিনে ক্যাশ-অন-ডেলিভারি ওয়েবসাইট ও ল্যান্ডিং পেজ তৈরি করে দেয়।
+        </p>
       </div>
     </section>
 
@@ -481,7 +672,7 @@
           </div>
         </div>
         <div class="website-visual reveal">
-          <img src="assets/images/website-showcase.jpg" alt="Nova Digital — আধুনিক ই-কমার্স ওয়েবসাইট ও মোবাইল শপ প্রিভিউ" width="1152" height="864" loading="lazy">
+          <img src="assets/images/website-showcase.jpg" alt="Nova Digital — আধুনিক ই-কমার্স ওয়েবসাইট ও মোবাইল শপ প্রিভিউ" width="1152" height="864" loading="lazy" decoding="async">
         </div>
       </div>
     </section>
@@ -534,6 +725,7 @@
           <p>আপনার ব্যবসার নাম আর কোন সার্ভিসটা লাগবে — WhatsApp-এ এটুকু পাঠালেই হবে। বাকিটা আমরা গুছিয়ে দেবো।</p>
           <div class="cta-btns">
             <a class="btn btn-wa" href="https://wa.me/8801314147868" target="_blank" rel="noopener noreferrer">WhatsApp: 01314-147868</a>
+            <button type="button" class="btn btn-ghost" id="copyPhoneBtn" data-copy="+8801314147868">📋 নম্বর কপি করুন</button>
             <a class="btn btn-ghost" href="https://www.facebook.com/novadigitalbd" target="_blank" rel="noopener noreferrer">Facebook Page</a>
           </div>
         </div>
@@ -623,5 +815,7 @@
       </div>
     </div>
   </div>
+  <!-- ================= TOAST NOTIFICATION (SXO) ================= -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 </body>
 </html>

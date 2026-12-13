@@ -74,7 +74,7 @@
       ]
     },
     {
-      "source": "/(llms\\.txt|llms-full\\.txt|robots\\.txt|sitemap\\.xml)",
+      "source": "/(llms\\.txt|llms-full\\.txt|robots\\.txt|sitemap\\.xml|agency-profile\\.json|7f3c9b4a2e8d1065c4a9e7b2d5f18360\\.txt)",
       "headers": [
         {
           "key": "Cache-Control",

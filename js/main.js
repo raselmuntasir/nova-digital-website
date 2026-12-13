@@ -9,15 +9,23 @@
   const config = ns.config;
   const packages = ns.packages || {};
 
-  /* ---------- Sticky Header ---------- */
+  /* ---------- Sticky Header & Reading Progress (SXO) ---------- */
   const header = document.getElementById('header');
-  if (header) {
-    const syncHeaderState = () => {
+  const scrollProgress = document.getElementById('scrollProgress');
+
+  function syncScrollUI() {
+    if (header) {
       header.classList.toggle('scrolled', window.scrollY > 30);
-    };
-    window.addEventListener('scroll', syncHeaderState, { passive: true });
-    syncHeaderState();
+    }
+    if (scrollProgress) {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = scrollable > 0 ? Math.min(100, Math.max(0, (window.scrollY / scrollable) * 100)) : 0;
+      scrollProgress.value = Math.round(pct);
+    }
   }
+
+  window.addEventListener('scroll', syncScrollUI, { passive: true });
+  syncScrollUI();
 
   /* ---------- Accessible Mobile Menu ---------- */
   const burger = document.getElementById('burger');
@@ -291,5 +299,113 @@
   const hashMatch = /^#pkg-(basic|premium|super)$/.exec(window.location.hash);
   if (hashMatch) {
     openPackageModal(hashMatch[1], null);
+  }
+
+  /* ---------- SXO Interactive Monthly Budget Calculator ---------- */
+  const CALC_PLANS = Object.freeze({
+    basic: { name: 'বেসিক প্যাকেজ', price: 7900, freeUsd: 5 },
+    premium: { name: 'প্রিমিয়াম প্যাকেজ', price: 14900, freeUsd: 10 },
+    super: { name: 'সুপার প্রিমিয়াম প্যাকেজ', price: 27900, freeUsd: 15 }
+  });
+  const USD_RATE_BDT = 145;
+
+  const calcPkgBtns = Array.from(document.querySelectorAll('[data-calc-pkg]'));
+  const calcUsdBtns = Array.from(document.querySelectorAll('[data-calc-usd]'));
+  const calcPkgName = document.getElementById('calcPkgName');
+  const calcBaseCost = document.getElementById('calcBaseCost');
+  const calcFreeAd = document.getElementById('calcFreeAd');
+  const calcExtraUsd = document.getElementById('calcExtraUsd');
+  const calcExtraCost = document.getElementById('calcExtraCost');
+  const calcTotalCost = document.getElementById('calcTotalCost');
+  const calcWaBtn = document.getElementById('calcWaBtn');
+
+  let selectedCalcPkg = 'premium';
+  let selectedExtraUsd = 0;
+
+  function formatBDT(amount) {
+    return `৳${amount.toLocaleString('en-US')}`;
+  }
+
+  function updateBudgetCalculator() {
+    const plan = CALC_PLANS[selectedCalcPkg];
+    if (!plan || !calcTotalCost) return;
+
+    const extraBdt = selectedExtraUsd * USD_RATE_BDT;
+    const totalBdt = plan.price + extraBdt;
+
+    calcPkgName.textContent = plan.name;
+    calcBaseCost.textContent = formatBDT(plan.price);
+    calcFreeAd.textContent = `$${plan.freeUsd} ফ্রি`;
+    calcExtraUsd.textContent = `$${selectedExtraUsd}`;
+    calcExtraCost.textContent = formatBDT(extraBdt);
+    calcTotalCost.textContent = formatBDT(totalBdt);
+
+    if (calcWaBtn && config) {
+      const msg = selectedExtraUsd > 0
+        ? `আসসালামু আলাইকুম, আমি ${plan.name} (${formatBDT(plan.price)}/মাস) এবং অতিরিক্ত $${selectedExtraUsd} অ্যাড বাজেটসহ (মোট আনুমানিক ${formatBDT(totalBdt)}) কাজ শুরু করতে চাই।`
+        : `আসসালামু আলাইকুম, আমি ${plan.name} (${formatBDT(plan.price)}/মাস, $${plan.freeUsd} ফ্রি অ্যাডসহ) নিতে চাই।`;
+      calcWaBtn.href = config.buildWhatsAppUrl(msg);
+    }
+  }
+
+  calcPkgBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.calcPkg;
+      if (!Object.prototype.hasOwnProperty.call(CALC_PLANS, key)) return;
+      selectedCalcPkg = key;
+      calcPkgBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      updateBudgetCalculator();
+    });
+  });
+
+  calcUsdBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const usd = Number(btn.dataset.calcUsd);
+      if (!Number.isFinite(usd) || usd < 0) return;
+      selectedExtraUsd = usd;
+      calcUsdBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      updateBudgetCalculator();
+    });
+  });
+
+  updateBudgetCalculator();
+
+  /* ---------- SXO One-Click Copy Phone + Toast ---------- */
+  const copyPhoneBtn = document.getElementById('copyPhoneBtn');
+  const toastEl = document.getElementById('toast');
+  let toastTimer = null;
+
+  function showToast(message) {
+    if (!toastEl) return;
+    toastEl.textContent = message;
+    toastEl.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toastEl.classList.remove('show');
+    }, 2800);
+  }
+
+  if (copyPhoneBtn) {
+    copyPhoneBtn.addEventListener('click', async () => {
+      const phone = copyPhoneBtn.dataset.copy || '+8801314147868';
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(phone);
+          showToast('নম্বর কপি হয়েছে: +880 1314-147868 ✓');
+        } else {
+          showToast('নম্বর: +880 1314-147868');
+        }
+      } catch (_err) {
+        showToast('নম্বর: +880 1314-147868');
+      }
+    });
   }
 })(window);

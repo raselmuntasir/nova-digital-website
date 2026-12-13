@@ -110,6 +110,11 @@
     gap: 28px;
   }
 
+  .calc-box {
+    grid-template-columns: 1fr;
+    padding: 24px 22px;
+  }
+
   .foot-grid {
     grid-template-columns: 1fr 1fr;
   }
@@ -245,6 +250,32 @@
 
   .pricing-note .btn {
     width: 100%;
+  }
+
+  .calc-box {
+    padding: 22px 16px;
+    border-radius: 20px;
+    gap: 20px;
+  }
+
+  .calc-result {
+    padding: 18px 16px;
+  }
+
+  .calc-total strong {
+    font-size: 24px;
+  }
+
+  .compare-table th,
+  .compare-table td {
+    padding: 12px 13px;
+    font-size: 14px;
+  }
+
+  .toast {
+    bottom: calc(82px + env(safe-area-inset-bottom));
+    width: calc(100% - 32px);
+    text-align: center;
   }
 
   .step {
